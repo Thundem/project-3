@@ -1,0 +1,12 @@
+venv/
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/*
+!reports/.gitkeep
+allure-results/
+allure-report/
+.env
+.claude/settings.local.json

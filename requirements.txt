@@ -1,0 +1,8 @@
+selenium
+pytest
+allure-pytest
+allure-behave
+behave
+requests
+flake8
+pre-commit

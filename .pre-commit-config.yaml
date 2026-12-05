@@ -1,0 +1,20 @@
+# Ті самі скрипти, що й у хуках агента, працюють як Git-хуки: pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: block-secrets
+        name: Блокування секретів
+        entry: python .claude/hooks/block_secrets.py
+        language: system
+        pass_filenames: true
+      - id: lint-and-check
+        name: flake8 і QA-антипатерни
+        entry: python .claude/hooks/lint_and_check.py
+        language: system
+        types: [python]
+      - id: verify-tests
+        name: Верифікація змінених тестів
+        entry: bash .claude/hooks/run_affected_tests.sh
+        language: system
+        pass_filenames: false
+        always_run: true

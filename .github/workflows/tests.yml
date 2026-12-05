@@ -1,0 +1,33 @@
+name: QA tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Lint (flake8)
+        run: flake8
+      - name: Hooks and guardrails tests
+        run: pytest -m hooks
+      - name: API tests
+        run: pytest -m api
+      - name: UI tests (headless Chrome)
+        run: pytest -m ui
+      - name: BDD tests
+        run: behave
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: reports/allure-results
