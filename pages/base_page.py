@@ -1,5 +1,5 @@
 """Базовий клас сторінок: обгортки над Selenium з явними очікуваннями."""
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -38,6 +38,20 @@ class BasePage:
     def get_text(self, locator):
         """Повертає текст видимого елемента."""
         return self.find(locator).text
+
+    def get_texts(self, locator):
+        """Повертає тексти елементів, повторюючи спробу при StaleElementReferenceException."""
+        def _read_texts(driver):
+            elements = driver.find_elements(*locator)
+            if not elements:
+                return False
+            return [el.text for el in elements]
+
+        return WebDriverWait(
+            self.driver,
+            DEFAULT_TIMEOUT,
+            ignored_exceptions=(StaleElementReferenceException,),
+        ).until(_read_texts)
 
     def is_visible(self, locator, timeout=3):
         """Перевіряє, чи з'являється елемент за короткий час."""

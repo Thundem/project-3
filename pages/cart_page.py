@@ -8,7 +8,7 @@ from pages.base_page import BasePage
 class CartPage(BasePage):
     """Сторінка Your Cart."""
 
-    ITEM_NAMES = (By.CSS_SELECTOR, ".inventory_item_name")
+    ITEM_NAMES = (By.CSS_SELECTOR, ".cart_item .inventory_item_name")
     CART_ITEMS = (By.CSS_SELECTOR, ".cart_item")
     CHECKOUT_BUTTON = (By.ID, "checkout")
 
@@ -20,9 +20,10 @@ class CartPage(BasePage):
     @allure.step("Отримання списку товарів у кошику")
     def get_item_names(self):
         self.wait_for_url_contains("cart.html")
+        self.find(self.CHECKOUT_BUTTON)
         if not self.is_visible(self.ITEM_NAMES, timeout=3):
             return []
-        return [el.text for el in self.find_all(self.ITEM_NAMES)]
+        return self.get_texts(self.ITEM_NAMES)
 
     @allure.step('Користувач видаляє товар {product_name} з кошика')
     def remove_item(self, product_name):
